@@ -4,7 +4,6 @@ import { MoreGuides } from './Guides';
 import { Code, Step } from './McpSetupPage';
 
 const REPO = 'https://github.com/pushthev1be/paystack-readonly-mcp';
-const NPM = 'https://www.npmjs.com/package/paystack-readonly-mcp';
 
 type Client = 'claude-code' | 'json' | 'codex';
 const CLIENTS: { id: Client; label: string }[] = [
@@ -18,7 +17,7 @@ const CONFIG: Record<Client, { where: string; code: string; note: string }> = {
     where: 'Run in any terminal (use your own path to the key file):',
     code: `claude mcp add paystack --scope user \\
   -e PAYSTACK_KEY_FILE=/home/you/.paystack/live_key \\
-  -- npx -y paystack-readonly-mcp`,
+  -- npx -y github:pushthev1be/paystack-readonly-mcp`,
     note: 'Start Claude Code and type /mcp to check that "paystack" is connected.',
   },
   json: {
@@ -27,7 +26,7 @@ const CONFIG: Record<Client, { where: string; code: string; note: string }> = {
   "mcpServers": {
     "paystack": {
       "command": "npx",
-      "args": ["-y", "paystack-readonly-mcp"],
+      "args": ["-y", "github:pushthev1be/paystack-readonly-mcp"],
       "env": { "PAYSTACK_KEY_FILE": "/home/you/.paystack/live_key" }
     }
   }
@@ -38,7 +37,7 @@ const CONFIG: Record<Client, { where: string; code: string; note: string }> = {
     where: 'Edit ~/.codex/config.toml (Windows: %USERPROFILE%\\.codex\\config.toml):',
     code: `[mcp_servers.paystack]
 command = "npx"
-args = ["-y", "paystack-readonly-mcp"]
+args = ["-y", "github:pushthev1be/paystack-readonly-mcp"]
 env = { PAYSTACK_KEY_FILE = "/home/you/.paystack/live_key" }`,
     note: 'Restart Codex. /mcp lists connected servers.',
   },
@@ -89,11 +88,9 @@ const PaystackMcpPage: React.FC = () => {
           <p style={{ ...body, marginTop: 18, maxWidth: 680 }}>
             Ask Claude, Cursor or Codex about your <b>live</b> Paystack account: did this payment go through, why didn't that subscription renew, what landed in the bank this week.
             Paystack's own MCP server only takes test keys, because it can also refund and send money. This one can read your live data and can't do anything else.
-            I built it to support customers for Renbite, a restaurant app that bills Nigerian restaurants through Paystack.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 20 }}>
             <a href={REPO} target="_blank" rel="noopener noreferrer" className="pill active">GitHub ↗</a>
-            <a href={NPM} target="_blank" rel="noopener noreferrer" className="pill">npm ↗</a>
             <span className="pill static">MIT licence</span>
           </div>
         </header>

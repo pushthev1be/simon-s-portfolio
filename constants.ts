@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
     id: '004b',
     title: "Paystack Read-Only MCP",
     label: "Open-source MCP server",
-    description: "Lets Claude, Cursor or Codex look up a live Paystack account (payments, subscriptions, settlements, disputes) while making it impossible for the AI to charge, refund or move money. Published on npm.",
+    description: "Lets Claude, Cursor or Codex look up a live Paystack account (payments, subscriptions, settlements, disputes) while making it impossible for the AI to charge, refund or move money. Open source on GitHub.",
     link: "/paystack-mcp/",
     linkLabel: "Setup guide",
     featured: false,
