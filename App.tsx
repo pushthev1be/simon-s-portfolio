@@ -9,6 +9,7 @@ import ThoughtsPage from './components/ThoughtsPage';
 import McpSetupPage from './components/McpSetupPage';
 import AuraEmittersPage from './components/AuraEmittersPage';
 import GithubBadgesPage from './components/GithubBadgesPage';
+import PaystackMcpPage from './components/PaystackMcpPage';
 import SpaceGame from './components/SpaceGame';
 import Footer from './components/Footer';
 import { useRoute } from './hooks/useRoute';
@@ -53,6 +54,8 @@ const App: React.FC = () => {
         <McpSetupPage />
       ) : route.page === 'auras' ? (
         <AuraEmittersPage />
+      ) : route.page === 'paystack' ? (
+        <PaystackMcpPage />
       ) : (
         <GithubBadgesPage />
       )}

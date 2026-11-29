@@ -15,6 +15,12 @@ export const GUIDES = [
     image: '/mcp/studio-mcp-servers.jpg',
   },
   {
+    id: 'paystack', href: '/paystack-mcp/', tag: 'Open source',
+    title: 'Paystack read-only MCP server',
+    blurb: 'Look up live Paystack payments, subscriptions and settlements from Claude, Cursor or Codex, with no way for the AI to move money.',
+    image: '/paystack-mcp/card.svg',
+  },
+  {
     id: 'badges', href: '/github-badges/', tag: 'GitHub',
     title: 'GitHub achievements tracker',
     blurb: 'Which GitHub badges I have earned, what each one needs, and a daily script that tracks progress to the next tier.',

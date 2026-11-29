@@ -104,7 +104,7 @@ const label: React.CSSProperties = { fontSize: 10, fontWeight: 800, letterSpacin
 const h2: React.CSSProperties = { fontFamily: "'Space Grotesk', sans-serif", fontSize: 'clamp(26px,3.4vw,36px)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: 14 };
 const body: React.CSSProperties = { fontSize: 13, color: '#444', lineHeight: 1.75 };
 
-const Code: React.FC<{ code: string; title?: string }> = ({ code, title }) => {
+export const Code: React.FC<{ code: string; title?: string }> = ({ code, title }) => {
   const [copied, setCopied] = useState(false);
   const copy = () => {
     navigator.clipboard?.writeText(code).then(() => {
@@ -135,7 +135,7 @@ const Shot: React.FC<{ src: string; alt: string; caption?: string; maxWidth?: nu
   </figure>
 );
 
-const Step: React.FC<{ n: number; title: string; children: React.ReactNode }> = ({ n, title, children }) => (
+export const Step: React.FC<{ n: number; title: string; children: React.ReactNode }> = ({ n, title, children }) => (
   <div style={{ display: 'grid', gridTemplateColumns: '40px 1fr', gap: 12, padding: '22px 0', borderTop: '1px solid #eee' }}>
     <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 22, fontWeight: 800, color: '#16a34a' }}>{String(n).padStart(2, '0')}</div>
     <div style={{ minWidth: 0 }}>

@@ -39,6 +39,11 @@ const PAGES = [
     description: 'How the fire and lightning aura particle emitters in my Roblox game are built: placement, settings, code and the rules for auras that read well in a fight, with screenshots.',
   },
   {
+    path: 'paystack-mcp',
+    title: 'Paystack Read-Only MCP Server (works with live keys) — Simon Olawuyi',
+    description: 'Open-source MCP server that lets Claude, Cursor or Codex look up live Paystack transactions, subscriptions, settlements and disputes, with no way to move money. Setup in three steps.',
+  },
+  {
     path: 'github-badges',
     title: 'GitHub Achievements Tracker — Simon Olawuyi',
     description: 'My GitHub achievements and what each badge needs, refreshed daily by a small script and GitHub Action.',

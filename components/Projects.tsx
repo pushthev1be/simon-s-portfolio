@@ -82,7 +82,9 @@ const CaseRow: React.FC<{ project: Project }> = ({ project }) => {
           {project.tags.slice(0, 4).map(t => <span key={t} className="pill static">{t}</span>)}
           <span style={{ marginLeft: 'auto' }}>
             {project.link
-              ? <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-link">{project.linkLabel ?? 'Visit live site'} ↗</a>
+              ? project.link.startsWith('/')
+                ? <a href={project.link} className="text-link">{project.linkLabel ?? 'Read more'} →</a>
+                : <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-link">{project.linkLabel ?? 'Visit live site'} ↗</a>
               : <a href="/hire/#book" className="text-link muted">Ask me about it →</a>}
           </span>
         </div>

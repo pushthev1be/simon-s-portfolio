@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { OLD_ANCHORS, SectionPage } from '../sections';
 
-export type Route = { page: 'home' } | { page: SectionPage } | { page: 'thoughts'; slug?: string } | { page: 'mcp' } | { page: 'auras' } | { page: 'badges' };
+export type Route = { page: 'home' } | { page: SectionPage } | { page: 'thoughts'; slug?: string } | { page: 'mcp' } | { page: 'auras' } | { page: 'badges' } | { page: 'paystack' };
 
 /**
  * Real URLs (indexable by search engines): /mcp-setup/ and /thoughts/ (a post opens with /thoughts/#slug).
@@ -15,6 +15,7 @@ function parse(path: string, hash: string): Route {
   if (/^\/mcp-setup\/?$/.test(path)) return { page: 'mcp' };
   if (/^\/aura-emitters\/?$/.test(path)) return { page: 'auras' };
   if (/^\/github-badges\/?$/.test(path)) return { page: 'badges' };
+  if (/^\/paystack-mcp\/?$/.test(path)) return { page: 'paystack' };
   if (/^\/thoughts\/?$/.test(path)) {
     const slug = hash.match(/^#([\w-]+)$/)?.[1];
     return { page: 'thoughts', slug };

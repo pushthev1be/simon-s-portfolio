@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <rect width="1280" height="800" fill="#0a0a0a"/>
+  <rect x="64" y="64" width="1152" height="672" fill="#0d140f" stroke="#1f2a22" stroke-width="2"/>
+  <rect x="64" y="64" width="1152" height="52" fill="#111a13"/>
+  <circle cx="98" cy="90" r="8" fill="#3f3f46"/><circle cx="124" cy="90" r="8" fill="#3f3f46"/><circle cx="150" cy="90" r="8" fill="#3f3f46"/>
+  <text x="190" y="97" font-family="Consolas, Menlo, monospace" font-size="20" fill="#71717a">npx -y paystack-readonly-mcp</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="26">
+    <text x="104" y="190" fill="#4ade80">&gt; Did order #4817's payment go through?</text>
+    <text x="104" y="246" fill="#a1a1aa">verify_transaction</text>
+    <text x="370" y="246" fill="#71717a">[Paystack live, read-only]</text>
+    <text x="104" y="298" fill="#e4e4e7">status: success · ₦100,000 · card **** 4081</text>
+    <text x="104" y="350" fill="#e4e4e7">authorization_code: <tspan fill="#4ade80">[redacted]</tspan></text>
+    <text x="104" y="430" fill="#4ade80">&gt; Refund it.</text>
+    <text x="104" y="486" fill="#f87171">no refund tool: refunds stay in your dashboard</text>
+  </g>
+  <g font-family="'Space Grotesk', Arial, sans-serif" font-weight="800">
+    <text x="104" y="620" font-size="64" fill="#fafafa" letter-spacing="-2">Paystack, read-only.</text>
+    <text x="104" y="680" font-size="28" fill="#4ade80" font-weight="700">19 lookup tools · live keys · no way to move money</text>
+  </g>
+</svg>

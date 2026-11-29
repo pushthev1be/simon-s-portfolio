@@ -103,6 +103,23 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    id: '004b',
+    title: "Paystack Read-Only MCP",
+    label: "Open-source MCP server",
+    description: "Lets Claude, Cursor or Codex look up a live Paystack account (payments, subscriptions, settlements, disputes) while making it impossible for the AI to charge, refund or move money. Published on npm.",
+    link: "/paystack-mcp/",
+    linkLabel: "Setup guide",
+    featured: false,
+    category: "Product",
+    image: "/paystack-mcp/card.svg",
+    tags: ["Node.js", "MCP", "Paystack API", "Security"],
+    features: [
+      "Allowlist of 19 read endpoints; state-changing GETs like bulk-charge pause/resume excluded",
+      "Masks card authorization codes and keeps the secret key on the user's machine",
+      "30 tests against a local stand-in for the Paystack API",
+    ]
+  },
+  {
     id: '005',
     title: "TuneCity Garage Sim",
     label: "Browser Game",
