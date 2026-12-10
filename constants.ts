@@ -89,17 +89,18 @@ export const PROJECTS: Project[] = [
   {
     id: '004',
     title: "DevBrain",
-    label: "Developer Intelligence CLI",
-    description: "Daemon-based code intelligence tool that detects anti-patterns in real time, learns from your GitHub history, and surfaces solutions through a React dashboard with terminal emulation.",
-    link: undefined,
+    label: "Claude Code plugin · open source",
+    description: "Long-term memory for coding agents: it records what the agent fixes and decides, and reads it back before the next task. No model, no account, and memory stays on your machine.",
+    link: "/devbrain/",
+    linkLabel: "Setup guide",
     featured: false,
     category: "Product",
     image: "/uploads/devbrain-landing.png",
-    tags: ["Node.js", "TypeScript", "React", "Express.js", "SQLite", "GitHub API"],
+    tags: ["TypeScript", "Claude Code", "MCP", "Node.js", "MongoDB"],
     features: [
-      "Chokidar-powered file watcher with debounced real-time pattern detection across 10+ code patterns",
-      "Daemon anti-pattern detector with GitHub API learning, confidence scoring, and closed-issue correlation",
-      "Express.js REST API + SQLite persistence + React dashboard with terminal emulation",
+      "Hooks recall past fixes at session start, on each request and the moment a command fails",
+      "MCP server with three tools: get_context, search_knowledge and save_entry",
+      "Local JSON store by default, MongoDB optional; secrets scrubbed before anything is saved",
     ]
   },
   {

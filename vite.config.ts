@@ -49,6 +49,11 @@ const PAGES = [
     description: 'Open-source MCP server that turns "deploy my app" into one plan across GitHub, Vercel or Render, Hostinger DNS, Stripe, Codemagic, App Store Connect and Google Play. It asks before it changes anything.',
   },
   {
+    path: 'devbrain',
+    title: 'DevBrain: memory plugin for Claude Code — Simon Olawuyi',
+    description: 'Open-source Claude Code plugin that gives your coding agent long-term memory: it records what it fixes and decides, and reads it back before the next task. No model, no account; memory stays on your machine.',
+  },
+  {
     path: 'github-badges',
     title: 'GitHub Achievements Tracker — Simon Olawuyi',
     description: 'My GitHub achievements and what each badge needs, refreshed daily by a small script and GitHub Action.',
