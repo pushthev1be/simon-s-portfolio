@@ -44,6 +44,11 @@ const PAGES = [
     description: 'Open-source MCP server that lets Claude, Cursor or Codex look up live Paystack transactions, subscriptions, settlements and disputes, with no way to move money. Setup in three steps.',
   },
   {
+    path: 'shipyard-mcp',
+    title: 'Shipyard: Deploy MCP Server for Vercel, Render, Stripe, App Store & Google Play — Simon Olawuyi',
+    description: 'Open-source MCP server that turns "deploy my app" into one plan across GitHub, Vercel or Render, Hostinger DNS, Stripe, Codemagic, App Store Connect and Google Play. It asks before it changes anything.',
+  },
+  {
     path: 'github-badges',
     title: 'GitHub Achievements Tracker — Simon Olawuyi',
     description: 'My GitHub achievements and what each badge needs, refreshed daily by a small script and GitHub Action.',

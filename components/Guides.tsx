@@ -18,7 +18,13 @@ export const GUIDES = [
     id: 'paystack', href: '/paystack-mcp/', tag: 'Open source',
     title: 'Paystack read-only MCP server',
     blurb: 'Look up live Paystack payments, subscriptions and settlements from Claude, Cursor or Codex, with no way for the AI to move money.',
-    image: '/paystack-mcp/card.svg',
+    image: '/paystack-mcp/logo-card.svg',
+  },
+  {
+    id: 'shipyard', href: '/shipyard-mcp/', tag: 'Open source',
+    title: 'Shipyard deploy MCP server',
+    blurb: 'One plan to ship an app across GitHub, Vercel or Render, DNS, Stripe and both app stores. It asks before it changes anything.',
+    image: '/shipyard-mcp/card.svg',
   },
   {
     id: 'badges', href: '/github-badges/', tag: 'GitHub',

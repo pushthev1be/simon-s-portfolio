@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
     link: undefined,
     featured: false,
     category: "Product",
-    image: "/uploads/devbrain.png",
+    image: "/uploads/devbrain-landing.png",
     tags: ["Node.js", "TypeScript", "React", "Express.js", "SQLite", "GitHub API"],
     features: [
       "Chokidar-powered file watcher with debounced real-time pattern detection across 10+ code patterns",
@@ -111,12 +111,29 @@ export const PROJECTS: Project[] = [
     linkLabel: "Setup guide",
     featured: false,
     category: "Product",
-    image: "/paystack-mcp/card.svg",
+    image: "/paystack-mcp/logo-card.svg",
     tags: ["Node.js", "MCP", "Paystack API", "Security"],
     features: [
       "Allowlist of 19 read endpoints; state-changing GETs like bulk-charge pause/resume excluded",
       "Masks card authorization codes and keeps the secret key on the user's machine",
       "30 tests against a local stand-in for the Paystack API",
+    ]
+  },
+  {
+    id: '004c',
+    title: "Shipyard Deploy MCP",
+    label: "Open-source MCP server",
+    description: "Turns \"deploy my app\" into one plan an AI assistant runs across GitHub, Vercel or Render, Hostinger DNS, Stripe, Codemagic, App Store Connect and Google Play. It asks before every change and hands you the steps only a person should do.",
+    link: "/shipyard-mcp/",
+    linkLabel: "Setup guide",
+    featured: false,
+    category: "Product",
+    image: "/shipyard-mcp/card.svg",
+    tags: ["TypeScript", "MCP", "DevOps", "Security"],
+    features: [
+      "Plans steps as auto, approval or handoff, so nothing changes without a yes",
+      "Wires platforms together: DNS for the chosen host, Stripe webhook secret straight to env vars",
+      "Codemagic builds and uploads iOS apps from a Windows machine",
     ]
   },
   {

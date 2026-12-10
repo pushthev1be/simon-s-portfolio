@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='16' text-anchor='middle' fill='%2322c55e'%3ESO%3C/text%3E%3C/svg%3E">
+  <link rel="icon" id="favicon" type="image/svg+xml" href="/favicon.svg">
   <title>Simon Olawuyi — Full-Stack Engineer</title>
   <meta name="description" content="Full-stack engineer building AI products, web apps and browser games. See selected work and book a 30-minute call.">
   <meta property="og:title" content="Simon Olawuyi — Full-Stack Engineer">
@@ -179,6 +179,53 @@
   }
 }
 </script>
+  <script>
+    // Favicon: the "S" below is ASCII art; every # becomes a 4px pixel. It sits still, then now and then a few
+    // pixels (sometimes a whole row) slip one pixel sideways and snap back. Static for reduced motion.
+    (() => {
+      const S = ['.####.', '##..##', '##....', '.####.', '....##', '##..##', '.####.'];
+      const link = document.getElementById('favicon');
+      if (!link || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 32;
+      const g = canvas.getContext('2d');
+      const lit = [];
+      S.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') lit.push([x, y]); }));
+      let shift = new Map();
+      let burst = 0;
+      const draw = () => {
+        g.fillStyle = '#0a0a0a';
+        g.fillRect(0, 0, 32, 32);
+        for (const [x, y] of lit) {
+          const dx = shift.get(y * 8 + x) || 0;
+          if (dx) { g.fillStyle = '#14532d'; g.fillRect(4 + x * 4, 2 + y * 4, 4, 4); }
+          g.fillStyle = dx ? '#86efac' : '#22c55e';
+          g.fillRect(4 + (x + dx) * 4, 2 + y * 4, 4, 4);
+        }
+        link.href = canvas.toDataURL('image/png');
+      };
+      const pick = list => list[Math.floor(Math.random() * list.length)];
+      setInterval(() => {
+        const wasGlitching = shift.size > 0;
+        shift = new Map();
+        if (burst > 0) {
+          burst--;
+          for (let i = 0; i < 1 + Math.floor(Math.random() * 3); i++) {
+            const [x, y] = pick(lit);
+            shift.set(y * 8 + x, pick([-1, 1]));
+          }
+          if (Math.random() < 0.3) {
+            const row = Math.floor(Math.random() * S.length), d = pick([-1, 1]);
+            for (const [x, y] of lit) if (y === row) shift.set(y * 8 + x, d);
+          }
+        } else if (Math.random() < 0.05) {
+          burst = 3 + Math.floor(Math.random() * 4);
+        }
+        if (shift.size || wasGlitching) draw();
+      }, 120);
+      draw();
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>
