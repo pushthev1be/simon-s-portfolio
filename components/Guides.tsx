@@ -27,6 +27,12 @@ export const GUIDES = [
     image: '/shipyard-mcp/card.svg',
   },
   {
+    id: 'devbrain', href: '/devbrain/', tag: 'Open source',
+    title: 'DevBrain memory plugin',
+    blurb: 'Give Claude Code a memory: what broke before, what was decided and why, read back before the next task. Two commands to install.',
+    image: '/uploads/devbrain-landing.png',
+  },
+  {
     id: 'badges', href: '/github-badges/', tag: 'GitHub',
     title: 'GitHub achievements tracker',
     blurb: 'Which GitHub badges I have earned, what each one needs, and a daily script that tracks progress to the next tier.',
@@ -56,7 +62,7 @@ export const MoreGuides: React.FC<{ current: string }> = ({ current }) => {
   return (
     <section style={{ borderTop: '1px solid #e8e8e8', marginTop: 40, paddingTop: 32 }}>
       <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.45em', textTransform: 'uppercase', color: '#16a34a', marginBottom: 16 }}>More guides</div>
-      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : `repeat(${others.length}, 1fr)`, gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : `repeat(${Math.min(others.length, 3)}, 1fr)`, gap: 16 }}>
         {others.map(g => <Card key={g.id} g={g} />)}
       </div>
     </section>
