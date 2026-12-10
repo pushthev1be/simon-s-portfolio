@@ -6,6 +6,8 @@ export interface Project {
   description: string;
   link?: string;
   image?: string;
+  /** Animated GIF or MP4 that plays over the image on hover (asset packs). */
+  preview?: string;
   featured?: boolean;
   category: 'Product' | 'Game' | 'Assets';
   linkLabel?: string;
