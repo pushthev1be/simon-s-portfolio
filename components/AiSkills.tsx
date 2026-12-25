@@ -224,6 +224,45 @@ const Points: React.FC<{ items: string[] }> = ({ items }) => (
   <ul className="skill-points">{items.map(p => <li key={p}>{p}</li>)}</ul>
 );
 
+/** Skills with a cleaned, general copy in public/skills/: the ones that beat working without them in testing. */
+const SHARED = ['forward-deploy', 'itch-pack-release'];
+
+const SkillFile: React.FC<{ id: string; name: string }> = ({ id, name }) => {
+  const href = `/skills/${id}.md`;
+  const [text, setText] = useState('');
+  const [state, setState] = useState<'' | 'copied' | 'failed'>('');
+
+  // loaded ahead of the click, because Safari only allows copying directly inside one
+  useEffect(() => {
+    let on = true;
+    fetch(href).then(r => r.text()).then(t => { if (on && t.startsWith('---')) setText(t); }).catch(() => {});
+    return () => { on = false; };
+  }, [href]);
+  useEffect(() => {
+    if (!state) return;
+    const t = setTimeout(() => setState(''), 2500);
+    return () => clearTimeout(t);
+  }, [state]);
+
+  const copy = async () => {
+    try {
+      if (!text) throw new Error('not loaded');
+      await navigator.clipboard.writeText(text);
+      setState('copied');
+    } catch { setState('failed'); }
+  };
+
+  return (
+    <div className="skill-file">
+      <div>
+        <button type="button" onClick={copy} aria-label={`Copy the ${name} skill`}><i className={`fas ${state === 'copied' ? 'fa-check' : 'fa-copy'}`} aria-hidden="true"></i> {state === 'copied' ? 'Copied' : 'Copy skill'}</button>
+        <a href={href} download="SKILL.md" aria-label={`Download the ${name} skill as a .md file`}><i className="fas fa-download" aria-hidden="true"></i> Download .md</a>
+      </div>
+      <p role="status">{state === 'failed' ? "Couldn't copy. Use Download instead." : <>To use it in Claude Code, save it as <code>~/.claude/skills/{id}/SKILL.md</code></>}</p>
+    </div>
+  );
+};
+
 /** Forward deploy: one skill, three variations. The tabs swap the text and the example run. */
 const ForwardDeploy: React.FC = () => {
   const [pick, setPick] = useState(0);
@@ -243,6 +282,7 @@ const ForwardDeploy: React.FC = () => {
           <p className="skill-note">{v.note}</p>
           <Points items={v.points} />
         </div>
+        <SkillFile id="forward-deploy" name="Forward deploy" />
       </div>
       <RunPreview key={v.id} run={v.run} label={`Forward deploy, ${v.label}`} />
     </article>
@@ -269,6 +309,7 @@ const SkillCard: React.FC<{ s: Skill; wide: boolean }> = ({ s, wide }) => {
         <h2>{s.name}</h2>
         <p>{s.blurb}</p>
         <Points items={s.points} />
+        {SHARED.includes(s.id) && <SkillFile id={s.id} name={s.name} />}
         {s.link && <a href={s.link.href} className="text-link skill-link">{s.link.label} →</a>}
       </div>
       {wide && run}
@@ -295,7 +336,7 @@ const AiSkills: React.FC = () => {
         <SectionHead
           eyebrow="AI skills"
           title="Skills I taught my AI agent"
-          intro="A skill is a written playbook an AI coding agent follows. These are built around how I work, so each one knows my steps, my checks and the mistakes I don't want to repeat."
+          intro="A skill is a written playbook an AI coding agent follows. These are built around how I work, so each one knows my steps, my checks and the mistakes I don't want to repeat. Forward deploy and Itch pack release are free to copy."
         />
         <div className="skill-groups" role="group" aria-label="Skill groups">
           {GROUPS.map((g, i) => (
