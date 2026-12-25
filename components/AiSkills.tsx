@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import SectionHead from './SectionHead';
+import { Crumbs, Facts, Filters, Install, Search } from './Directory';
+import { useHash } from '../hooks/useHash';
 
 type Line = { mark: 'ok' | 'fix' | 'wait'; text: string };
 type Run = { say: string; steps: string[]; result: Line[]; reply?: { say: string; result: Line[] }; clip?: string; poster?: string; pixel?: boolean };
@@ -74,12 +76,12 @@ const SKILLS: Skill[] = [
   },
   {
     id: 'backend-repo-scaffold', name: 'Backend repo scaffold', tag: 'Node.js · Express',
-    blurb: 'Gives every backend the same shape. A fix arrives as a whole service that runs, not a snippet to paste in.',
-    points: ['Routes, controllers and services kept apart', 'Stops at startup if a setting is missing', 'Lists exactly which files changed'],
+    blurb: 'Fixes a backend bug with the smallest change that works, and gives a new service one clean structure that runs.',
+    points: ['A fix stays small, with no surprise rebuild', 'Looks for the same bug in other places', 'New services check their settings at startup'],
     run: {
-      say: 'the payment webhook keeps failing, fix it',
-      steps: ['Name the cause before any code', 'Build the full service with the fix', 'Check every setting at startup', 'List what changed'],
-      result: [{ mark: 'ok', text: 'Cause: the body was parsed before the signature check' }, { mark: 'ok', text: 'Runs with one install and one start command' }, { mark: 'wait', text: 'Add your own keys to the .env file' }],
+      say: 'one bad link takes the whole server down, fix it',
+      steps: ['Name the cause before any code', 'Make the smallest fix', 'Search for the same bug nearby', 'Run it again to prove it'],
+      result: [{ mark: 'ok', text: 'Cause: a missing user crashed the handler' }, { mark: 'ok', text: '2 lines changed, in one file' }, { mark: 'ok', text: 'Same bug fixed on the teams link' }],
     },
   },
   {
@@ -224,26 +226,34 @@ const Points: React.FC<{ items: string[] }> = ({ items }) => (
   <ul className="skill-points">{items.map(p => <li key={p}>{p}</li>)}</ul>
 );
 
-/** Skills with a cleaned, general copy in public/skills/: the ones that beat working without them in testing. */
-const SHARED = ['forward-deploy', 'itch-pack-release'];
+/** Skills with a cleaned, general copy in public/skills/: the ones that beat working without them in testing.
+ *  The text is the result shown on the skill's page. */
+const SHARED: Record<string, string> = {
+  'forward-deploy': 'Passed 30 of 30 checks with it, 26 of 30 without. One task, three tries each.',
+  'itch-pack-release': 'Passed 33 of 33 checks with it, 29 of 33 without. One task, three tries each.',
+  'backend-repo-scaffold': 'On a crash bug, fixed both places it happened in 3 of 3 tries. Without it, one was left every time. About even on two other tasks.',
+};
+const SITE = 'https://simonolawuyi.com';
 
-const SkillFile: React.FC<{ id: string; name: string }> = ({ id, name }) => {
-  const href = `/skills/${id}.md`;
+/** The skill's file, loaded ahead of the click because Safari only allows copying directly inside one. */
+function useSkillFile(id: string, on: boolean) {
   const [text, setText] = useState('');
-  const [state, setState] = useState<'' | 'copied' | 'failed'>('');
-
-  // loaded ahead of the click, because Safari only allows copying directly inside one
   useEffect(() => {
-    let on = true;
-    fetch(href).then(r => r.text()).then(t => { if (on && t.startsWith('---')) setText(t); }).catch(() => {});
-    return () => { on = false; };
-  }, [href]);
+    if (!on) return;
+    let live = true;
+    fetch(`/skills/${id}.md`).then(r => r.text()).then(t => { if (live && t.startsWith('---')) setText(t); }).catch(() => {});
+    return () => { live = false; };
+  }, [id, on]);
+  return text;
+}
+
+const FileButtons: React.FC<{ id: string; name: string; text: string }> = ({ id, name, text }) => {
+  const [state, setState] = useState<'' | 'copied' | 'failed'>('');
   useEffect(() => {
     if (!state) return;
     const t = setTimeout(() => setState(''), 2500);
     return () => clearTimeout(t);
   }, [state]);
-
   const copy = async () => {
     try {
       if (!text) throw new Error('not loaded');
@@ -251,84 +261,116 @@ const SkillFile: React.FC<{ id: string; name: string }> = ({ id, name }) => {
       setState('copied');
     } catch { setState('failed'); }
   };
-
   return (
-    <div className="skill-file">
-      <div>
-        <button type="button" onClick={copy} aria-label={`Copy the ${name} skill`}><i className={`fas ${state === 'copied' ? 'fa-check' : 'fa-copy'}`} aria-hidden="true"></i> {state === 'copied' ? 'Copied' : 'Copy skill'}</button>
-        <a href={href} download="SKILL.md" aria-label={`Download the ${name} skill as a .md file`}><i className="fas fa-download" aria-hidden="true"></i> Download .md</a>
-      </div>
-      <p role="status">{state === 'failed' ? "Couldn't copy. Use Download instead." : <>To use it in Claude Code, save it as <code>~/.claude/skills/{id}/SKILL.md</code></>}</p>
-    </div>
+    <>
+      <button type="button" className="dir-go" onClick={copy} aria-label={`Copy the ${name} skill`}><i className={`fas ${state === 'copied' ? 'fa-check' : 'fa-copy'}`} aria-hidden="true"></i> {state === 'copied' ? 'Copied' : 'Copy skill'}</button>
+      <a className="dir-go alt" href={`/skills/${id}.md`} download="SKILL.md" aria-label={`Download the ${name} skill as a .md file`}><i className="fas fa-download" aria-hidden="true"></i> Download .md</a>
+      <p className="dir-note" role="status">{state === 'failed' ? "Couldn't copy. Use Download instead." : ''}</p>
+    </>
   );
 };
 
-/** Forward deploy: one skill, three variations. The tabs swap the text and the example run. */
-const ForwardDeploy: React.FC = () => {
-  const [pick, setPick] = useState(0);
-  const v = DEPLOY[pick];
-  return (
-    <article id="forward-deploy" className="skill-lead">
-      <div className="skill-text">
-        <div className="skill-tag">Ship it · 3 variations</div>
-        <h2>Forward deploy</h2>
-        <p>How I get from "it works on my machine" to "it's live and checked". The loop stays the same. What can go wrong changes with what I'm shipping, so it picks a path.</p>
-        <div className="skill-tabs" role="group" aria-label="What are you shipping?">
-          {DEPLOY.map((d, i) => (
-            <button key={d.id} type="button" aria-pressed={i === pick} onClick={() => setPick(i)}>{d.label}</button>
-          ))}
-        </div>
-        <div aria-live="polite">
-          <p className="skill-note">{v.note}</p>
-          <Points items={v.points} />
-        </div>
-        <SkillFile id="forward-deploy" name="Forward deploy" />
-      </div>
-      <RunPreview key={v.id} run={v.run} label={`Forward deploy, ${v.label}`} />
-    </article>
-  );
-};
+type Listing = { id: string; name: string; tag: string; blurb: string };
+const FORWARD: Listing = { id: 'forward-deploy', name: 'Forward deploy', tag: 'Flutter · Games · Production', blurb: 'Gets a project from "it works on my machine" to "it\'s live and checked", with a different path for an app, a game or a production site.' };
+const ALL: Listing[] = [FORWARD, ...SKILLS];
 
-/** The groups at the top of the page. Only the picked group is on screen, so unrelated skills never mix. */
-const GROUPS: { id: string; label: string; hint: string; skills: string[] }[] = [
-  { id: 'deploy', label: 'Deploy', hint: 'Apps, games, websites', skills: ['forward-deploy'] },
-  { id: 'code', label: 'Write code', hint: 'Clean code and backends', skills: ['lean-code', 'backend-repo-scaffold'] },
-  { id: 'review', label: 'Review & memory', hint: 'Check work, remember fixes', skills: ['review-my-session', 'devbrain'] },
-  { id: 'roblox', label: 'Roblox', hint: 'Animation and playtests', skills: ['roblox-combat-animation', 'powerhouse-playtest'] },
-  { id: 'packs', label: 'Asset packs', hint: 'Sprites and 3D for itch.io', skills: ['itch-pack-release'] },
-  { id: 'business', label: 'Business', hint: 'Pitch decks and user numbers', skills: ['pitch-deck', 'funnel-activation-audit'] },
+/** Skills stay under their own heading, so unrelated ones never mix. */
+const GROUPS: { id: string; label: string; skills: string[] }[] = [
+  { id: 'deploy', label: 'Deploy', skills: ['forward-deploy'] },
+  { id: 'code', label: 'Write code', skills: ['lean-code', 'backend-repo-scaffold'] },
+  { id: 'review', label: 'Review & memory', skills: ['review-my-session', 'devbrain'] },
+  { id: 'roblox', label: 'Roblox', skills: ['roblox-combat-animation', 'powerhouse-playtest'] },
+  { id: 'packs', label: 'Asset packs', skills: ['itch-pack-release'] },
+  { id: 'business', label: 'Business', skills: ['pitch-deck', 'funnel-activation-audit'] },
 ];
 
-const SkillCard: React.FC<{ s: Skill; wide: boolean }> = ({ s, wide }) => {
-  const run = <RunPreview run={s.run} label={s.name} />;
+const badge = (id: string) => SHARED[id] ? 'Free to copy' : id === 'devbrain' ? 'Plugin' : 'Preview';
+
+const Row: React.FC<{ s: Listing }> = ({ s }) => (
+  <a href={`#${s.id}`} className="skill-row">
+    <span className="skill-row-name"><strong>{s.name}</strong><span>{s.blurb}</span></span>
+    <span className="skill-row-tag">{s.tag}</span>
+    <span className={`skill-row-badge${SHARED[s.id] || s.id === 'devbrain' ? ' on' : ''}`}>{badge(s.id)}</span>
+  </a>
+);
+
+const Detail: React.FC<{ s: Listing }> = ({ s }) => {
+  const [path, setPath] = useState(0);
+  const [more, setMore] = useState(false);
+  const group = GROUPS.find(g => g.skills.includes(s.id))!;
+  const skill = SKILLS.find(x => x.id === s.id);
+  const v = DEPLOY[path];
+  const shared = SHARED[s.id];
+  const text = useSkillFile(s.id, !!shared);
+  const related = ALL.filter(x => x.id !== s.id && group.skills.includes(x.id));
+  const rows: [string, React.ReactNode][] = [['Category', group.label], ['Made for', s.tag], ['Status', badge(s.id)]];
+  if (text) rows.push(['File', `SKILL.md, ${text.trimEnd().split('\n').length} lines`]);
+  if (shared) rows.push(['Tested', shared]);
+
   return (
-    <article id={s.id} className={wide ? 'skill-lead' : 'skill-card'}>
-      {!wide && run}
-      <div className="skill-text">
-        <div className="skill-tag">{s.tag}</div>
-        <h2>{s.name}</h2>
-        <p>{s.blurb}</p>
-        <Points items={s.points} />
-        {SHARED.includes(s.id) && <SkillFile id={s.id} name={s.name} />}
-        {s.link && <a href={s.link.href} className="text-link skill-link">{s.link.label} →</a>}
+    <>
+      <Crumbs home="AI Skills" group={group} name={s.name} />
+      <h1 className="dir-title">{s.name}</h1>
+      <p className="dir-lead">{s.blurb}</p>
+      <div className="dir-detail">
+        <div className="dir-body">
+          {shared && (
+            <>
+              <h2>Install in Claude Code</h2>
+              <Install options={[
+                { label: 'Mac / Linux', code: `curl -fsSL --create-dirs ${SITE}/skills/${s.id}.md -o ~/.claude/skills/${s.id}/SKILL.md` },
+                { label: 'Windows PowerShell', code: `irm ${SITE}/skills/${s.id}.md -OutFile (New-Item -Force "$HOME\\.claude\\skills\\${s.id}\\SKILL.md")` },
+              ]} />
+              <p className="dir-note">This replaces any skill you already have with the same name.</p>
+            </>
+          )}
+          <h2>What it does</h2>
+          {skill ? <Points items={skill.points} /> : (
+            <>
+              <div className="skill-tabs" role="group" aria-label="What are you shipping?">
+                {DEPLOY.map((d, i) => <button key={d.id} type="button" aria-pressed={i === path} onClick={() => setPath(i)}>{d.label}</button>)}
+              </div>
+              <div aria-live="polite"><p className="skill-note">{v.note}</p><Points items={v.points} /></div>
+            </>
+          )}
+          <h2>See it work</h2>
+          {skill ? <RunPreview run={skill.run} label={s.name} /> : <RunPreview key={v.id} run={v.run} label={`Forward deploy, ${v.label}`} />}
+          {text && (
+            <>
+              <h2>SKILL.md</h2>
+              <pre id="skill-md" className={`skill-md${more ? ' open' : ''}`} tabIndex={0} aria-label={`${s.name} SKILL.md`}>{text}</pre>
+              <button type="button" className="skill-more" aria-expanded={more} aria-controls="skill-md" onClick={() => setMore(m => !m)}>{more ? 'Show less' : 'Show the whole file'}</button>
+            </>
+          )}
+        </div>
+        <Facts rows={rows}>
+          {shared && <FileButtons id={s.id} name={s.name} text={text} />}
+          {skill?.link && <a className="dir-go" href="/mcp/#devbrain">Install DevBrain →</a>}
+        </Facts>
       </div>
-      {wide && run}
-    </article>
+      {related.length > 0 && (
+        <div className="skill-related"><h2>More in {group.label}</h2><div className="skill-list">{related.map(x => <Row key={x.id} s={x} />)}</div></div>
+      )}
+    </>
   );
 };
 
+/** Listed the way a skills directory does: search and filters, one row per skill, then a page of its own.
+ *  /skills/#roblox opens a group and /skills/#lean-code opens a skill. */
 const AiSkills: React.FC = () => {
-  // /skills/#roblox (or a skill's own name) opens that group, so a group can be shared as a link
-  const [pick, setPick] = useState(() => {
-    const h = window.location.hash.slice(1);
-    return Math.max(0, GROUPS.findIndex(g => g.id === h || g.skills.includes(h)));
-  });
-  const group = GROUPS[pick];
-  const shown = SKILLS.filter(s => group.skills.includes(s.id));
-  const choose = (i: number) => {
-    setPick(i);
-    window.history.replaceState(null, '', `#${GROUPS[i].id}`);
-  };
+  const hash = useHash();
+  const [q, setQ] = useState('');
+  const open = ALL.find(s => s.id === hash);
+  useEffect(() => { window.scrollTo(0, 0); }, [open?.id]);
+
+  if (open) return <section className="sec"><div className="wrap"><Detail key={open.id} s={open} /></div></section>;
+
+  const pick = GROUPS.some(g => g.id === hash) ? hash : 'all';
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const groups = GROUPS.filter(g => pick === 'all' || g.id === pick).map(g => ({
+    ...g, list: ALL.filter(s => g.skills.includes(s.id) && words.every(w => `${s.id} ${s.name} ${s.tag} ${s.blurb} ${g.label}`.toLowerCase().includes(w))),
+  })).filter(g => g.list.length);
+  const total = groups.reduce((n, g) => n + g.list.length, 0);
 
   return (
     <section className="sec">
@@ -336,20 +378,22 @@ const AiSkills: React.FC = () => {
         <SectionHead
           eyebrow="AI skills"
           title="Skills I taught my AI agent"
-          intro="A skill is a written playbook an AI coding agent follows. These are built around how I work, so each one knows my steps, my checks and the mistakes I don't want to repeat. Forward deploy and Itch pack release are free to copy."
+          intro="A skill is a written playbook an AI coding agent follows. Open one to see it work. The ones marked Free to copy beat working without them in my tests, so I share the file."
         />
-        <div className="skill-groups" role="group" aria-label="Skill groups">
-          {GROUPS.map((g, i) => (
-            <button key={g.id} type="button" aria-pressed={i === pick} onClick={() => choose(i)}>
-              <strong>{g.label}</strong><span>{g.hint}</span>
-            </button>
-          ))}
-        </div>
-        {group.id === 'deploy' ? <ForwardDeploy /> : (
-          <div key={group.id} className={shown.length > 1 ? 'skill-grid' : undefined}>
-            {shown.map(s => <SkillCard key={s.id} s={s} wide={shown.length === 1} />)}
+        <Search value={q} onChange={setQ} label="Search skills" />
+        <div className="dir-layout">
+          <Filters label="Skill groups" active={pick} items={[{ id: 'all', label: 'All skills', count: ALL.length }, ...GROUPS.map(g => ({ id: g.id, label: g.label, count: g.skills.length }))]} />
+          <div>
+            <p className="dir-count" role="status">{total} {total === 1 ? 'skill' : 'skills'}</p>
+            {groups.map(g => (
+              <section key={g.id} className="skill-group">
+                <h2>{g.label}</h2>
+                <div className="skill-list">{g.list.map(s => <Row key={s.id} s={s} />)}</div>
+              </section>
+            ))}
+            {!total && <p className="dir-empty">No skill matches that. <a href="#all" onClick={() => setQ('')} className="text-link">Show all</a></p>}
           </div>
-        )}
+        </div>
         <p className="skill-end">Want your team's way of working turned into skills like these? <a href="/hire/#book" className="text-link">Book a call →</a></p>
       </div>
     </section>

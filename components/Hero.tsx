@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { STATS, PROJECTS, BLENDER_WORKS, THOUGHTS, PERSONAL_INFO } from '../constants';
+import { MCP_SERVERS } from '../mcpServers';
 import { SECTIONS, SectionPage } from '../sections';
 import { GUIDES } from './Guides';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -45,6 +46,7 @@ const QUICK: Record<SectionPage, { image: string; meta: string; hot?: boolean }>
   work: { image: '/uploads/oracledashboard.png', meta: `${PROJECTS.filter(p => p.category !== 'Assets').length} products & games` },
   art: { image: (BLENDER_WORKS.find(w => w.id === 'kata-cinematic') ?? BLENDER_WORKS[0]).images[0], meta: `${BLENDER_WORKS.length} 3D pieces · ${PROJECTS.filter(p => p.category === 'Assets').length} sprite packs` },
   skills: { image: '/blender/sword-slashes.jpg', meta: '10 skills with previews' },
+  servers: { image: '/shipyard-mcp/card.svg', meta: `${MCP_SERVERS.length} open source servers` },
   guides: { image: GUIDES[0].image, meta: `${GUIDES.length} guides · ${THOUGHTS.length} posts` },
   hire: { image: '/profile.jpeg', meta: 'Free 30-minute call', hot: true },
 };

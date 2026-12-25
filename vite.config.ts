@@ -24,6 +24,11 @@ const PAGES = [
     description: 'Playbooks Simon Olawuyi wrote for an AI coding agent, with previews: deploying Flutter apps, games and production sites, Roblox combat animation, itch.io packs, backends, code review, pitch decks and agent memory.',
   },
   {
+    path: 'mcp',
+    title: 'MCP Servers — Paystack, Shipyard and DevBrain — Simon Olawuyi',
+    description: 'Open-source MCP servers by Simon Olawuyi for Claude, Cursor and Codex: read-only Paystack lookups, one-plan app deploys, and long-term memory for coding agents. Tools, install commands and source.',
+  },
+  {
     path: 'guides',
     title: 'Guides & Writing — Simon Olawuyi',
     description: 'Step-by-step build guides (Roblox aura emitters, Blender and Roblox Studio MCP setup, GitHub badges) and writing on AI.',
