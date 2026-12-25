@@ -177,6 +177,12 @@
     @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } * { animation: none !important; } }
     /* AI skills: an example run on a dark screen beside what the skill does */
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skill-file { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e2e2; }
+    .skill-file div { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-file button, .skill-file a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #0a0a0a; background: #fff; color: #0a0a0a; font-size: 12px; font-weight: 700; }
+    .skill-file button { background: #0a0a0a; color: #fff; }
+    .skill-file button:hover, .skill-file a:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .skill-file p { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: #555; overflow-wrap: anywhere; }
     .skill-link { display: inline-block; margin-top: 14px; }
     .skill-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
     .skill-groups button { text-align: left; padding: 12px 14px; background: #fff; border: 1px solid #e2e2e2; border-bottom: 3px solid #e2e2e2; transition: border-color 0.15s; }
