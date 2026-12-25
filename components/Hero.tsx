@@ -44,6 +44,7 @@ const StatCounter: React.FC<{ value: number; suffix: string; label: string }> = 
 const QUICK: Record<SectionPage, { image: string; meta: string; hot?: boolean }> = {
   work: { image: '/uploads/oracledashboard.png', meta: `${PROJECTS.filter(p => p.category !== 'Assets').length} products & games` },
   art: { image: (BLENDER_WORKS.find(w => w.id === 'kata-cinematic') ?? BLENDER_WORKS[0]).images[0], meta: `${BLENDER_WORKS.length} 3D pieces · ${PROJECTS.filter(p => p.category === 'Assets').length} sprite packs` },
+  skills: { image: '/blender/sword-slashes.jpg', meta: '10 skills with previews' },
   guides: { image: GUIDES[0].image, meta: `${GUIDES.length} guides · ${THOUGHTS.length} posts` },
   hire: { image: '/profile.jpeg', meta: 'Free 30-minute call', hot: true },
 };
