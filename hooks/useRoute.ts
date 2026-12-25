@@ -10,6 +10,7 @@ export type Route = { page: 'home' } | { page: SectionPage } | { page: 'thoughts
 function parse(path: string, hash: string): Route {
   if (/^\/work\/?$/.test(path)) return { page: 'work' };
   if (/^\/art\/?$/.test(path)) return { page: 'art' };
+  if (/^\/skills\/?$/.test(path)) return { page: 'skills' };
   if (/^\/guides\/?$/.test(path)) return { page: 'guides' };
   if (/^\/hire\/?$/.test(path)) return { page: 'hire' };
   if (/^\/mcp-setup\/?$/.test(path)) return { page: 'mcp' };

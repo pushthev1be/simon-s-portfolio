@@ -10,7 +10,7 @@ const Navbar: React.FC = () => {
   const isMobile = useIsMobile();
   const route = useRoute();
   // each page lights up its group; the guide pages and AI Thoughts belong to Guides & Writing
-  const active = route.page === 'work' || route.page === 'art' || route.page === 'hire' ? route.page
+  const active = route.page === 'work' || route.page === 'art' || route.page === 'skills' || route.page === 'hire' ? route.page
     : route.page === 'home' ? '' : 'guides';
 
   useEffect(() => {
