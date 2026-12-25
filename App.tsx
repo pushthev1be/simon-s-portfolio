@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import Projects from './components/Projects';
 import ArtPage from './components/ArtPage';
 import AiSkills from './components/AiSkills';
+import McpServers from './components/McpServers';
 import Learn from './components/Learn';
 import Hire from './components/Hire';
 import ThoughtsPage from './components/ThoughtsPage';
@@ -17,8 +18,8 @@ import SpaceGame from './components/SpaceGame';
 import Footer from './components/Footer';
 import { useRoute } from './hooks/useRoute';
 
-/** The home page is just the hero and quick links; Work, Art & Assets, AI Skills, Guides & Writing and Hire me each
- *  have their own page. The dotted space shooter plays behind those six, not behind the long articles. */
+/** The home page is just the hero and quick links; Work, Art & Assets, AI Skills, MCP Servers, Guides & Writing and Hire me each
+ *  have their own page. The dotted space shooter plays behind those seven, not behind the long articles. */
 const App: React.FC = () => {
   const route = useRoute();
   const slug = route.page === 'thoughts' ? route.slug : undefined;
@@ -39,6 +40,7 @@ const App: React.FC = () => {
     route.page === 'work' ? <Projects /> :
     route.page === 'art' ? <ArtPage /> :
     route.page === 'skills' ? <AiSkills /> :
+    route.page === 'servers' ? <McpServers /> :
     route.page === 'guides' ? <Learn /> :
     route.page === 'hire' ? <Hire /> : null;
 
