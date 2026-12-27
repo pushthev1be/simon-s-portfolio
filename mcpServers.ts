@@ -96,4 +96,28 @@ export const MCP_SERVERS: McpServer[] = [
     language: 'TypeScript', runs: 'On your computer', access: 'Reads and writes its own memory file', clients: 'Claude Code (plugin)',
     repo: 'https://github.com/pushthev1be/devbrain', guide: '/devbrain/',
   },
+  {
+    id: 'text-me', name: 'Text Me', icon: 'fa-comment-sms',
+    blurb: 'Lets Claude text your own phone when something is done or needs you, through the SMS provider you already use or a free Telegram bot.',
+    categories: ['Messaging', 'Developer Tools'], badges: ['Only messages you', 'Daily limit', '8 providers'],
+    points: [
+      'Your number is fixed in the settings and the tool has no "to" field, so it can’t message anyone else.',
+      'Works with Twilio, Sent, Telnyx, Plivo, Vonage, Termii, textbee and Telegram. Switching is a settings change.',
+      'Runs on your computer with no hosting, or online behind a secret key.',
+    ],
+    asks: ['Text me when the build finishes.', 'Text me a one-line summary of what you changed.', 'Did that last text get delivered?'],
+    tools: [
+      { area: 'Messages', items: [
+        ['text_me', 'Send a message to your own phone.'],
+        ['check_text', 'Check whether it was delivered, or why it failed. Twilio, Sent, Telnyx and Plivo only.'],
+      ] },
+    ],
+    needs: ['Node.js 24.2 or newer', 'An account with one provider. Telegram is free', 'For SMS, many countries make you register as a sender first'],
+    install: [
+      { label: '1. Get it and pick a provider', code: 'git clone https://github.com/pushthev1be/text-me-mcp.git\ncd text-me-mcp\nnpm install\nnpm run setup', note: 'Setup asks for your provider and keys and saves them to a .env file on your computer.' },
+      { label: '2. Add to Claude Code', code: 'claude mcp add text-me --scope user \\\n  -- node /home/you/text-me-mcp/server.js --stdio', note: 'Use your own path. The full guide covers Claude Desktop, Cursor and claude.ai.' },
+    ],
+    language: 'JavaScript', runs: 'On your computer or online', access: 'Sends messages to you only', clients: 'Claude, Cursor', status: 'Prototype',
+    repo: 'https://github.com/pushthev1be/text-me-mcp', guide: 'https://github.com/pushthev1be/text-me-mcp#readme',
+  },
 ];

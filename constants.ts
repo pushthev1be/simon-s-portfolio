@@ -138,6 +138,23 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    id: '004d',
+    title: "Text Me MCP",
+    label: "Open-source MCP server",
+    description: "Lets Claude text your own phone when a job is done or needs you, through Twilio, Sent, Telnyx, Plivo, Vonage, Termii, textbee or a free Telegram bot. It can't message anyone else.",
+    link: "/mcp/#text-me",
+    linkLabel: "Details and install",
+    featured: false,
+    category: "Product",
+    image: "/text-me-mcp/card.svg",
+    tags: ["Node.js", "MCP", "SMS", "Twilio", "Telegram"],
+    features: [
+      "Eight providers behind one tool, chosen in a guided setup",
+      "Recipient fixed in settings, with a daily message limit",
+      "Runs locally over stdio or online over HTTPS with a secret key",
+    ]
+  },
+  {
     id: '005',
     title: "TuneCity Garage Sim",
     label: "Browser Game",
