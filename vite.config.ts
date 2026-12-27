@@ -25,8 +25,8 @@ const PAGES = [
   },
   {
     path: 'mcp',
-    title: 'MCP Servers — Paystack, Shipyard and DevBrain — Simon Olawuyi',
-    description: 'Open-source MCP servers by Simon Olawuyi for Claude, Cursor and Codex: read-only Paystack lookups, one-plan app deploys, and long-term memory for coding agents. Tools, install commands and source.',
+    title: 'MCP Servers — Paystack, Shipyard, DevBrain and Text Me — Simon Olawuyi',
+    description: 'Open-source MCP servers by Simon Olawuyi for Claude, Cursor and Codex: read-only Paystack lookups, one-plan app deploys, long-term memory for coding agents, and texts to your own phone. Tools, install commands and source.',
   },
   {
     path: 'guides',
